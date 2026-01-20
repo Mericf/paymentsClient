@@ -40,6 +40,10 @@ export default function PaymentsPage() {
 
   useEffect(() => {
     dispatch(paymentsActions.fetchRequested());
+    dispatch(paymentsActions.autoRefetchStarted());
+    return () => {
+      dispatch(paymentsActions.autoRefetchStopped());
+    };
   }, [dispatch]);
 
   useEffect(() => {

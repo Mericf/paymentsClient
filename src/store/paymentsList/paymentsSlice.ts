@@ -32,6 +32,12 @@ export const paymentsSlice = createSlice({
       state.status = "error";
       state.error = action.payload;
     },
+    autoRefetchStarted(state) {
+      void state;
+    },
+    autoRefetchStopped(state) {
+      void state;
+    },
   },
 });
 
