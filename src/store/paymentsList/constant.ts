@@ -1,0 +1,1 @@
+export const PAYMENTS_DURATION_VALIDITY = 30_000; // 30s
