@@ -2,7 +2,7 @@ import { createSelector } from "@reduxjs/toolkit";
 import type { RootState } from "@/store/store";
 import { paymentsAdapter } from "./paymentsState";
 
-const selectPaymentsState = (state: RootState) => state.payments;
+export const selectPaymentsState = (state: RootState) => state.payments;
 const adapterSelectors = paymentsAdapter.getSelectors(selectPaymentsState);
 
 export const selectPayments = adapterSelectors.selectAll;

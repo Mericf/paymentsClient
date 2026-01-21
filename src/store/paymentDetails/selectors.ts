@@ -1,6 +1,9 @@
 import type { RootState } from "@/store/store";
 import { PAYMENT_DETAILS_DURATION_VALIDITY } from "./constant";
 
+export const selectPaymentDetailsState = (state: RootState) =>
+  state.paymentDetails;
+
 export const selectPaymentById = (state: RootState, id: string) =>
   state.paymentDetails.entities[id];
 
