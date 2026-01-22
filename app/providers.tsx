@@ -1,9 +1,15 @@
 "use client";
 
-import { Provider } from "react-redux";
+import { Provider as ReduxProvider } from "react-redux";
+import { ThemeProvider } from "@mui/material/styles";
 
 import { store } from "@/store/store";
+import { theme } from "@/theme";
 
-export function StoreProviders({ children }: { children: React.ReactNode }) {
-  return <Provider store={store}>{children}</Provider>;
+export function ProviderLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider theme={theme}>
+      <ReduxProvider store={store}>{children}</ReduxProvider>
+    </ThemeProvider>
+  );
 }
