@@ -4,6 +4,7 @@ export { autoRefetchPaymentsWatcher } from "./autoRefetchPaymentsSaga";
 export { PAYMENTS_DURATION_VALIDITY } from "./constant";
 export {
   selectPayments,
+  selectPaymentById,
   selectPaymentsError,
   selectPaymentsStatus,
   selectTotalAmountLeftToPay,

@@ -7,6 +7,7 @@ import type { RootState } from "@/store/store";
 import { shouldFetch } from "@/store/helpers/shouldFetch";
 import { PAYMENTS_DURATION_VALIDITY } from "./constant";
 import type { PaymentsFetchRequestedPayload } from "./types";
+import { appActions } from "@/store/app";
 
 export function* fetchPaymentsWorker(
   action: PayloadAction<PaymentsFetchRequestedPayload>
@@ -24,11 +25,20 @@ export function* fetchPaymentsWorker(
     return;
   }
 
+  const shouldShowGlobalLoading = ids.length === 0;
+
   try {
+    if (shouldShowGlobalLoading) {
+      yield put(appActions.setLoading(true));
+    }
     const payments = yield call(fetchPayments);
     yield put(paymentsActions.fetchSucceeded(payments));
   } catch {
     yield put(paymentsActions.fetchFailed("Error fetching payments list"));
+  } finally {
+    if (shouldShowGlobalLoading) {
+      yield put(appActions.setLoading(false));
+    }
   }
 }
 

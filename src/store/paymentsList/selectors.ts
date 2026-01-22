@@ -6,6 +6,7 @@ export const selectPaymentsState = (state: RootState) => state.payments;
 const adapterSelectors = paymentsAdapter.getSelectors(selectPaymentsState);
 
 export const selectPayments = adapterSelectors.selectAll;
+export const selectPaymentById = adapterSelectors.selectById;
 export const selectPaymentsStatus = (state: RootState) => state.payments.status;
 export const selectPaymentsError = (state: RootState) => state.payments.error;
 export const selectTotalAmountLeftToPay = (state: RootState) =>
